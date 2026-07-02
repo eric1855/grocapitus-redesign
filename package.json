@@ -1,0 +1,24 @@
+{
+  "name": "grocapitus-redesign",
+  "version": "1.0.0",
+  "description": "A modern redesign concept for [grocapitus.com](https://grocapitus.com/), the site of Grocapitus Investments, a data-driven commercial real estate investment firm.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eric1855/grocapitus-redesign.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/eric1855/grocapitus-redesign/issues"
+  },
+  "homepage": "https://github.com/eric1855/grocapitus-redesign#readme",
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

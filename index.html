@@ -705,8 +705,10 @@
   .disclaimer { font-size: 12.5px; color: var(--muted-2); margin-top: 18px; max-width: 780px; line-height: 1.6; }
 
   /* ---------- Reveal animation ---------- */
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-  .reveal.in-view { opacity: 1; transform: none; }
+  /* Reveal-on-scroll only kicks in when JS confirms IntersectionObserver support,
+     so content stays visible for no-JS visitors and crawlers */
+  html.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  html.js .reveal.in-view { opacity: 1; transform: none; }
   .reveal.d1 { transition-delay: 0.08s; }
   .reveal.d2 { transition-delay: 0.16s; }
   .reveal.d3 { transition-delay: 0.24s; }
@@ -778,11 +780,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-    .reveal { opacity: 1; transform: none; }
+    html.js .reveal { opacity: 1; transform: none; }
     .bar { transform: scaleY(1); }
     .process-line .fill { width: 100%; }
   }
 </style>
+<script>
+  // Flag JS + IntersectionObserver support before first paint so reveal styles apply cleanly
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+</script>
 </head>
 <body>
 
