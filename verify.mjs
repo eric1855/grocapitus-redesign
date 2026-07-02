@@ -45,6 +45,13 @@ for (const h of new Set(hrefs)) {
 }
 ok('internal anchors resolve', badAnchor.length === 0, badAnchor.join(','));
 
+// scroll through so reveals fire and counters reach final values
+await page.evaluate(async () => {
+  for (let y = 0; y < document.body.scrollHeight; y += 350) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); }
+  window.scrollTo(0, 0);
+});
+await page.waitForTimeout(1600);
+
 // key content present
 for (const text of ['1,000+', '$200', '21', 'Neal Bawa', 'Rent Growth', 'info@grocapitus.com', '(415) 326-8878']) {
   ok('content: ' + text, (await page.getByText(text, { exact: false }).count()) > 0);
